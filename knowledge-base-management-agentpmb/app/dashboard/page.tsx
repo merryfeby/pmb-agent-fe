@@ -89,7 +89,7 @@ export default function DashboardPage() {
         </div>
       </div>
       
-      <div className="bg-white rounded-2xl shadow-lg  overflow-hidden">
+      <div className="bg-white rounded-2xl shadow-sm overflow-hidden">
         <table className="w-full text-xs text-left">
           <thead className="bg-indigo-500 text-white">
             <tr>
