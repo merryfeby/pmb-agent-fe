@@ -10,7 +10,6 @@ export default function UploadPage() {
   const [type, setType] = useState("PDF");
 
   const handleSubmit = () => {
-    // dummy submit
     alert(`Document "${title}" of type ${type} uploaded!`);
     router.push("/dashboard");
   }

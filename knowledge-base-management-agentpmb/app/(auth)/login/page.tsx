@@ -19,7 +19,7 @@ export default function LoginPage() {
 
   return (
     <div className="flex h-screen items-center justify-center bg-gray-200">
-      <div className="bg-white lg:w-1/4 sm:w-3/5 p-8 shadow-lg sm:rounded-2xl border">
+      <div className="bg-white lg:w-1/4 sm:w-3/5 p-8 shadow-lg sm:rounded-2xl">
         <h2 className="text-2xl font-bold mb-2 text-center">Login</h2>
         <h2 className="text-xs font-medium text-gray-600
          mb-6 text-center">Knowledge Base Management for   <span className="text-indigo-700 font-semibold">Agent PMB</span></h2>
