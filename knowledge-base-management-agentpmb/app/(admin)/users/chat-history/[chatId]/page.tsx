@@ -59,7 +59,7 @@ export default function ChatDetail() {
           <FiChevronLeft size={24} />
         </button>
         <div>
-          <h1 className="text-2xl font-bold text-white">Chat Detail</h1>
+          <h1 className="text-2xl font-bold text-black">Chat Detail</h1>
           <p className="text-sm text-gray-400">Transcript for USR-2026-001</p>
         </div>
       </div>

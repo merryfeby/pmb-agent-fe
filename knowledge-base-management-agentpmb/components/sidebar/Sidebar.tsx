@@ -205,7 +205,7 @@ export default function Sidebar() {
       title: "USERS & LOGS",
       items: [
         { name: "User Management", href: "/users/user-management", icon: FiUsers },
-        { name: "Admin Management", href: "/users/admin-management", icon: FiShield },
+        // { name: "Admin Management", href: "/users/admin-management", icon: FiShield },
         { name: "Chat History", href: "/users/chat-history", icon: FiMessageSquare },
       ],
     },
