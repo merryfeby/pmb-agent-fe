@@ -52,10 +52,9 @@ export default function UserManagement() {
             <tr>
               {/* Padding header dikembalikan ke normal p-4 */}
               <th className="p-4 text-left font-semibold">Name</th>
-              <th className="p-4 text-left font-semibold">Username</th>
               <th className="p-4 text-left font-semibold">Email Address</th>
               <th className="p-4 text-left font-semibold">Status</th>
-              <th className="p-4 text-left font-semibold">Provider</th>
+              {/* <th className="p-4 text-left font-semibold">Provider</th> */}
               <th className="p-4 text-left font-semibold">Actions</th>
             </tr>
           </thead>
@@ -68,7 +67,6 @@ export default function UserManagement() {
                   {user.name}
                 </td>
 
-                <td className="p-4 text-sm">{user.username}</td>
                 <td className="p-4 text-sm">{user.email}</td>
 
                 {/* Status Badge - Padding normal px-3 py-1 */}
@@ -83,7 +81,7 @@ export default function UserManagement() {
                 </td>
 
                 {/* Provider Badge - Padding normal px-3 py-1 */}
-                <td className="p-4">
+                {/* <td className="p-4">
                   {user.provider === "Google" ? (
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-red-50 text-red-600 rounded-lg text-[10px] font-bold uppercase tracking-wide">
                       <IoLogoGoogle size={14} /> Google
@@ -93,7 +91,7 @@ export default function UserManagement() {
                       <FiMail size={14} /> Email
                     </span>
                   )}
-                </td>
+                </td> */}
 
                 {/* Actions - Padding dikembalikan ke p-2, tapi icon dikecilkan jadi size={14} */}
                 <td className="p-4">

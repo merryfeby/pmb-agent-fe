@@ -69,10 +69,7 @@ export default function DocumentsPage() {
           <h1 className="text-2xl font-bold">All Documents</h1>
           <p className="text-sm text-gray-600">Manage your knowledge base documents</p>
         </div>
-        <button className="flex items-center gap-2 px-6 py-3 bg-indigo-500 text-white rounded-xl font-semibold hover:bg-indigo-600 transition shadow-sm cursor-pointer">
-          <FiPlus className="text-lg" />
-          <span>Upload Document</span>
-        </button>
+        
       </div>
 
       <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 flex flex-col md:flex-row gap-4 items-center">
@@ -181,12 +178,8 @@ export default function DocumentsPage() {
                 <td className="p-4 text-gray-600">{doc.size}</td>
                 <td className="p-4">
                   <div className="flex gap-2">
-                    {/* Icon Edit Baru Ditambahkan di Sini */}
                     <button className="p-2 hover:bg-indigo-50 text-indigo-600 rounded-lg transition" title="Edit">
                       <FiEdit2 />
-                    </button>
-                    <button className="p-2 hover:bg-green-50 text-green-600 rounded-lg transition" title="View">
-                      <FiEye />
                     </button>
                     <button className="p-2 hover:bg-blue-50 text-blue-600 rounded-lg transition" title="Toggle Status">
                       <FiEyeOff />
