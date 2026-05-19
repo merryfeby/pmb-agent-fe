@@ -88,7 +88,7 @@ export default function Sidebar() {
       <div className="pt-6 border-t border-gray-100">
         <button
           onClick={() => {authService.logout()}}
-          className="flex w-full items-center space-x-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-500 transition-all hover:bg-rose-50 hover:text-rose-600 group"
+          className="cursor-pointer flex w-full items-center space-x-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-500 transition-all hover:bg-rose-50 hover:text-rose-600 group"
         >
           <FiLogOut className="text-lg text-gray-400 group-hover:text-rose-500" />
           <span>Logout</span>

@@ -1,12 +1,12 @@
-"use client";
-import { useState } from "react";
-import { FiUsers, FiMessageSquare, FiClock, FiAlertCircle, FiFileText, FiRefreshCw, FiTarget, FiHelpCircle, FiDatabase, FiTerminal, FiTrendingUp, FiActivity } from "react-icons/fi";
+"use client"
+import { useState } from "react"
+import { FiUsers, FiMessageSquare, FiClock, FiAlertCircle, FiFileText, FiRefreshCw, FiTarget, FiHelpCircle, FiDatabase, FiTerminal, FiTrendingUp, FiActivity } from "react-icons/fi"
 // Impor komponen tambahan dari recharts
-import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
 
 export default function DashboardAnalyticsPage() {
   // State untuk mengontrol filter waktu grafik
-  const [chartFilter, setChartFilter] = useState("Today");
+  const [chartFilter, setChartFilter] = useState("Today")
 
   // Data Performa Agent yang ada (tetap sama)
   const agentPerformance = {
@@ -15,7 +15,7 @@ export default function DashboardAnalyticsPage() {
     successRate: "94.5%",
     accuracy: "98.2%",
     unanswered: { total: 17, percentage: "1.3%" },
-  };
+  }
 
   // --- DATA DUMMY BARU UNTUK CHART ---
   // Data dummy yang lebih terstruktur untuk sumbu X (misalnya jam, hari, minggu)
@@ -30,16 +30,16 @@ export default function DashboardAnalyticsPage() {
     "This Month": [
       { name: 'W1', uv: 600 }, { name: 'W2', uv: 700 }, { name: 'W3', uv: 800 }, { name: 'W4', uv: 650 }, { name: 'W5', uv: 490 }
     ]
-  };
+  }
 
-  const currentChartData = chartData[chartFilter];
+  const currentChartData = chartData[chartFilter]
 
   // Data lainnya (tetap sama)
-  const statsOverview = { totalDocs: 4, activeDocs: 3, inactiveDocs: 1, totalUsers: 2, lastSync: "2026-05-04 13:45 WIB" };
-  const mostAsked = [ { text: "Berapa biaya spp jurusan Informatika?", count: 12 }, { text: "Kapan batas akhir pendaftaran tahun ini?", count: 9 }, { text: "Apakah ada beasiswa jalur prestasi?", count: 7 }, { text: "Cara daftar online bagaimana?", count: 6 }, { text: "Syarat masuk DKV pakai portofolio apa saja?", count: 2 } ];
-  const recentQueries = [ { user: "Budi Santoso", query: "berapa biaya kuliah sib?", time: "5 days ago" }, { user: "Siti Aminah", query: "Berapa sks semester 1 sib?", time: "12 days ago" } ];
-  const recentDocs = [ { title: "Brosur_PMB_2026.pdf", type: "PDF", time: "2 hours ago" }, { title: "FAQ_Update_Mei.docx", type: "DOCX", time: "5 hours ago" }, { title: "Biaya_Kuliah.xlsx", type: "Excel", time: "1 day ago" } ];
-  const systemLogs = [ { type: "WARNING", message: "High latency on Vector DB", time: "10:02 AM" }, { type: "ERROR", message: "Failed to parse User UUID", time: "09:15 AM" }, { type: "INFO", message: "Knowledge base sync complete", time: "08:00 AM" } ];
+  const statsOverview = { totalDocs: 4, activeDocs: 3, inactiveDocs: 1, totalUsers: 2, lastSync: "2026-05-04 13:45 WIB" }
+  const mostAsked = [ { text: "Berapa biaya spp jurusan Informatika?", count: 12 }, { text: "Kapan batas akhir pendaftaran tahun ini?", count: 9 }, { text: "Apakah ada beasiswa jalur prestasi?", count: 7 }, { text: "Cara daftar online bagaimana?", count: 6 }, { text: "Syarat masuk DKV pakai portofolio apa saja?", count: 2 } ]
+  const recentQueries = [ { user: "Budi Santoso", query: "berapa biaya kuliah sib?", time: "5 days ago" }, { user: "Siti Aminah", query: "Berapa sks semester 1 sib?", time: "12 days ago" } ]
+  const recentDocs = [ { title: "Brosur_PMB_2026.pdf", type: "PDF", time: "2 hours ago" }, { title: "FAQ_Update_Mei.docx", type: "DOCX", time: "5 hours ago" }, { title: "Biaya_Kuliah.xlsx", type: "Excel", time: "1 day ago" } ]
+  const systemLogs = [ { type: "WARNING", message: "High latency on Vector DB", time: "10:02 AM" }, { type: "ERROR", message: "Failed to parse User UUID", time: "09:15 AM" }, { type: "INFO", message: "Knowledge base sync complete", time: "08:00 AM" } ]
 
   return (
     <div className="space-y-10">
@@ -248,5 +248,5 @@ export default function DashboardAnalyticsPage() {
         </div>
       </section>
     </div>
-  );
+  )
 }

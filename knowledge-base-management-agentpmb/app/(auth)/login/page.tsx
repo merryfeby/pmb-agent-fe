@@ -1,34 +1,35 @@
-"use client";
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { authService } from "@/lib/api"; 
-import Cookies from "js-cookie";
+"use client"
+import { useState } from "react"
+import { useRouter } from "next/navigation"
+import { authService } from "@/lib/api"
 
 export default function LoginPage() {
-  const router = useRouter();
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState("");
+  const router = useRouter()
+  const [username, setUsername] = useState("")
+  const [password, setPassword] = useState("")
+  const [isLoading, setIsLoading] = useState(false)
+  const [error, setError] = useState("")
 
   const handleLogin = async () => {
-    setError("");
-    setIsLoading(true);
+    setError("")
+    if (!username.trim()) {
+      return setError("Username cannot be empty")
+    }
+    if (!password.trim()) {
+      return setError("Password cannot be empty")
+    }
+
+    setIsLoading(true)
 
     try {
-      const data = await authService.loginAdmin(username, password);
-
-      Cookies.set("admin_token", data.access_token);
-      Cookies.set("admin_name", data.name);
-      Cookies.set("admin_role", data.role === 1 ? "Admin" : "User");
-      
-      router.push("/dashboard"); 
+      await authService.loginAdmin(username, password)
+      router.push("/dashboard") 
     } catch (err: any) {
-      setError(err.message);
+      setError(err.message)
     } finally {
-      setIsLoading(false);
+      setIsLoading(false)
     }
-  };
+  }
 
   return (
     <div className="flex h-screen items-center justify-center bg-gray-200">
@@ -49,25 +50,21 @@ export default function LoginPage() {
           className="w-full px-6 py-3 rounded-lg font-medium bg-gray-100 border border-gray-200 placeholder-gray-500 text-sm focus:outline-none focus:border-gray-400 focus:bg-white" 
           type="text" 
           placeholder="Username" 
-          disabled={isLoading}
-        />
+          disabled={isLoading}/>
         <input
           onChange={(e) => setPassword(e.target.value)}
           className="w-full px-6 py-3 rounded-lg font-medium bg-gray-100 border border-gray-200 placeholder-gray-500 text-sm focus:outline-none focus:border-gray-400 focus:bg-white mt-5" 
           type="password" 
           placeholder="Password"
           disabled={isLoading}
-          onKeyDown={(e) => e.key === 'Enter' && handleLogin()}
-        />
-        
+          onKeyDown={(e) => e.key === 'Enter' && handleLogin()}/>
         <button 
           className={`mt-5 tracking-wide font-semibold text-gray-100 w-full py-3 rounded-lg transition-all duration-300 ease-in-out flex items-center justify-center focus:shadow-outline focus:outline-none ${isLoading ? 'bg-indigo-400 cursor-not-allowed' : 'bg-indigo-500 hover:bg-indigo-700'}`}
           onClick={handleLogin}
-          disabled={isLoading}
-        >
+          disabled={isLoading}>
           {isLoading ? "Loading..." : "Login"}
         </button>
       </div>
     </div>
-  );
+  )
 }
