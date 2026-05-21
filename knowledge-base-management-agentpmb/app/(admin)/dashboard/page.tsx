@@ -1,26 +1,28 @@
 "use client"
-import { useState } from "react"
-import { FiUsers, FiMessageSquare, FiClock, FiAlertCircle, FiFileText, FiRefreshCw, FiTarget, FiHelpCircle, FiDatabase, FiTerminal, FiTrendingUp, FiActivity } from "react-icons/fi"
-// Impor komponen tambahan dari recharts
+import { useState, useEffect } from "react"
+import { 
+  FiUsers, FiMessageSquare, FiClock, FiAlertCircle, 
+  FiFileText, FiRefreshCw, FiHelpCircle, FiDatabase, 
+  FiTrendingUp, FiActivity, FiTrash2, FiCheckCircle 
+} from "react-icons/fi"
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
+import { dashboardService } from "@/lib/api"
 
 export default function DashboardAnalyticsPage() {
-  // State untuk mengontrol filter waktu grafik
   const [chartFilter, setChartFilter] = useState("Today")
+  const [isLoading, setIsLoading] = useState(true)
 
-  // Data Performa Agent yang ada (tetap sama)
-  const agentPerformance = {
+  const [statsOverview, setStatsOverview] = useState({ totalDocs: 0, activeDocs: 0, inactiveDocs: 0, totalUsers: 0, lastSync: "-" })
+  
+  const [agentPerformance, setAgentPerformance] = useState({
     totalConversations: { today: 14, week: 53, month: 130 },
     avgResponseTime: "5.2s",
     successRate: "94.5%",
     accuracy: "98.2%",
     unanswered: { total: 17, percentage: "1.3%" },
-  }
+  })
 
-  // --- DATA DUMMY BARU UNTUK CHART ---
-  // Data dummy yang lebih terstruktur untuk sumbu X (misalnya jam, hari, minggu)
-  // Data didistribusikan secara kasar berdasarkan total percakapan.
-  const chartData = {
+  const [chartData, setChartData] = useState<any>({
     Today: [
       { name: '08:00', uv: 10 }, { name: '10:00', uv: 25 }, { name: '12:00', uv: 35 }, { name: '14:00', uv: 45 }, { name: '16:00', uv: 20 }, { name: '18:00', uv: 5 }, { name: '20:00', uv: 5 }
     ],
@@ -30,25 +32,55 @@ export default function DashboardAnalyticsPage() {
     "This Month": [
       { name: 'W1', uv: 600 }, { name: 'W2', uv: 700 }, { name: 'W3', uv: 800 }, { name: 'W4', uv: 650 }, { name: 'W5', uv: 490 }
     ]
-  }
+  })
+
+  const [mostAsked, setMostAsked] = useState([
+    { text: "Berapa biaya spp jurusan Informatika?", count: 12 }, { text: "Kapan batas akhir pendaftaran tahun ini?", count: 9 }, { text: "Apakah ada beasiswa jalur prestasi?", count: 7 }, { text: "Cara daftar online bagaimana?", count: 6 }
+  ])
+
+  const [recentDocs, setRecentDocs] = useState<any[]>([])
+  const [lastUpdatedDocs, setLastUpdatedDocs] = useState<any[]>([])
+
+  useEffect(() => {
+    const fetchDashboardData = async () => {
+      try {
+        setIsLoading(true)
+        const response = await dashboardService.getDashboardAnalytics()
+        const data = response.data || response
+        
+        if (data) {
+          if (data.statsOverview) setStatsOverview(data.statsOverview)
+          if (data.agentPerformance) setAgentPerformance(data.agentPerformance)
+          if (data.chartData) setChartData(data.chartData)
+          if (data.mostAsked) setMostAsked(data.mostAsked)
+          if (data.recentDocs) setRecentDocs(data.recentDocs)
+          if (data.lastUpdatedDocs) setLastUpdatedDocs(data.lastUpdatedDocs)
+        }
+      } catch (error) {
+        console.error("Failed to load dashboard data.", error)
+      } finally {
+        setIsLoading(false)
+      }
+    }
+
+    fetchDashboardData()
+  }, [])
 
   const currentChartData = chartData[chartFilter]
 
-  // Data lainnya (tetap sama)
-  const statsOverview = { totalDocs: 4, activeDocs: 3, inactiveDocs: 1, totalUsers: 2, lastSync: "2026-05-04 13:45 WIB" }
-  const mostAsked = [ { text: "Berapa biaya spp jurusan Informatika?", count: 12 }, { text: "Kapan batas akhir pendaftaran tahun ini?", count: 9 }, { text: "Apakah ada beasiswa jalur prestasi?", count: 7 }, { text: "Cara daftar online bagaimana?", count: 6 }, { text: "Syarat masuk DKV pakai portofolio apa saja?", count: 2 } ]
-  const recentQueries = [ { user: "Budi Santoso", query: "berapa biaya kuliah sib?", time: "5 days ago" }, { user: "Siti Aminah", query: "Berapa sks semester 1 sib?", time: "12 days ago" } ]
-  const recentDocs = [ { title: "Brosur_PMB_2026.pdf", type: "PDF", time: "2 hours ago" }, { title: "FAQ_Update_Mei.docx", type: "DOCX", time: "5 hours ago" }, { title: "Biaya_Kuliah.xlsx", type: "Excel", time: "1 day ago" } ]
-  const systemLogs = [ { type: "WARNING", message: "High latency on Vector DB", time: "10:02 AM" }, { type: "ERROR", message: "Failed to parse User UUID", time: "09:15 AM" }, { type: "INFO", message: "Knowledge base sync complete", time: "08:00 AM" } ]
-
   return (
-    <div className="space-y-10">
+    <div className="space-y-10 relative">
+      {isLoading && (
+        <div className="absolute inset-0 bg-white/60 z-50 flex items-center justify-center rounded-xl backdrop-blur-sm">
+           <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-indigo-600"></div>
+        </div>
+      )}
+
       <div>
         <h1 className="text-2xl font-bold text-gray-800">Dashboard</h1>
         <p className="text-sm text-gray-600">Overview & Analytics of Agent PMB</p>
       </div>
 
-      {/* Statistics Overview */}
       <section>
         <h2 className="text-lg font-bold text-gray-700 border-b border-gray-200 pb-2 mb-4 flex items-center gap-2">
           <FiDatabase className="text-indigo-500" /> Statistics Overview
@@ -89,7 +121,6 @@ export default function DashboardAnalyticsPage() {
         </div>
       </section>
 
-      {/* Agent Performance & Charts */}
       <section>
         <h2 className="text-lg font-bold text-gray-700 border-b border-gray-200 pb-2 mb-4 flex items-center gap-2">
           <FiTrendingUp className="text-indigo-500" /> Agent Performance
@@ -116,18 +147,6 @@ export default function DashboardAnalyticsPage() {
                <div className="p-2 bg-green-500 text-white rounded-full"><FiClock /></div>
              </div>
           </div>
-          {/* <div className="p-5 rounded-2xl shadow-sm border border-purple-100 bg-gradient-to-br from-purple-50 to-white">
-             <div className="flex justify-between items-start">
-               <div>
-                 <p className="text-sm font-semibold text-purple-600 mb-1">Success & Accuracy</p>
-                 <div className="flex items-baseline gap-2">
-                   <h2 className="text-3xl font-extrabold text-gray-800">{agentPerformance.successRate}</h2>
-                 </div>
-               </div>
-               <div className="p-2 bg-purple-500 text-white rounded-full"><FiTarget /></div>
-             </div>
-             <p className="text-xs text-gray-500 mt-3 font-medium">Accuracy Model: <span className="text-purple-600">{agentPerformance.accuracy}</span></p>
-          </div> */}
           <div className="p-5 rounded-2xl shadow-sm border border-rose-100 bg-gradient-to-br from-rose-50 to-white">
              <div className="flex justify-between items-start">
                <div>
@@ -140,9 +159,7 @@ export default function DashboardAnalyticsPage() {
           </div>
         </div>
 
-        {/* --- CHART DAN MOST ASKED BERSEBELAHAN --- */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Main Chart Area (2/3 Lebar) */}
           <div className="lg:col-span-2 bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col">
             <div className="flex justify-between items-center mb-4">
               <h3 className="text-sm font-bold text-gray-800">Total Conversations Traffic</h3>
@@ -157,16 +174,12 @@ export default function DashboardAnalyticsPage() {
               </select>
             </div>
             
-            {/* Implementasi Area Chart */}
             <div className="flex-1 w-full min-h-[250px] pt-4">
               <ResponsiveContainer width="100%" height="100%">
-                <AreaChart
-                  data={currentChartData}
-                  margin={{ top: 10, right: 30, left: 0, bottom: 0 }}
-                >
+                <AreaChart data={currentChartData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
                   <defs>
                     <linearGradient id="colorUv" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#4f46e5" stopOpacity={0.8}/> {/* Indigo-600 */}
+                      <stop offset="5%" stopColor="#4f46e5" stopOpacity={0.8}/>
                       <stop offset="95%" stopColor="#4f46e5" stopOpacity={0}/>
                     </linearGradient>
                   </defs>
@@ -175,7 +188,7 @@ export default function DashboardAnalyticsPage() {
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f3f4f6" />
                   <Tooltip 
                     cursor={{ stroke: '#4f46e5', strokeWidth: 2 }}
-                    contentStyle={{ borderRadius: '8px', border: '1px solid #e5e7eb', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)' }}
+                    contentStyle={{ borderRadius: '8px', border: '1px solid #e5e7eb', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
                   />
                   <Area type="monotone" dataKey="uv" stroke="#4f46e5" fillOpacity={1} fill="url(#colorUv)" strokeWidth={3} />
                 </AreaChart>
@@ -183,12 +196,11 @@ export default function DashboardAnalyticsPage() {
             </div>
           </div>
 
-          {/* Most Asked Questions (tetap sama) */}
           <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col">
             <h3 className="text-sm font-bold text-gray-800 mb-4 flex items-center gap-2">
               <FiHelpCircle className="text-indigo-500"/> Most Asked Questions
             </h3>
-            <div className="space-y-3 flex-1">
+            <div className="space-y-3 flex-1 overflow-y-auto max-h-[300px] pr-2">
               {mostAsked.map((item, idx) => (
                 <div key={idx} className="flex justify-between items-center p-3 bg-gray-50 rounded-xl border border-gray-100">
                   <p className="text-sm text-gray-700 font-medium line-clamp-2 pr-2">{idx + 1}. "{item.text}"</p>
@@ -200,51 +212,67 @@ export default function DashboardAnalyticsPage() {
         </div>
       </section>
 
-      {/* Recent Activities (tetap sama) */}
       <section>
         <h2 className="text-lg font-bold text-gray-700 border-b border-gray-200 pb-2 mb-4 flex items-center gap-2">
-          <FiActivity className="text-indigo-500" /> Recent Activities
+          <FiActivity className="text-indigo-500"/>Document Activities
         </h2>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
-            <h3 className="text-sm font-bold text-gray-800 mb-4">Latest Uploaded Docs</h3>
-            <ul className="space-y-3">
-              {recentDocs.map((doc, idx) => (
-                <li key={idx} className="flex justify-between items-center pb-2 border-b border-gray-50 last:border-0 last:pb-0">
-                  <div className="flex flex-col">
-                    <span className="text-sm font-medium text-gray-700 truncate w-40">{doc.title}</span>
-                    <span className="text-xs text-gray-400">{doc.time}</span>
+          
+          <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 lg:col-span-2">
+            <h3 className="text-sm font-bold text-gray-800 mb-5">Last Updated Documents</h3>
+            <div className="space-y-4">
+              {lastUpdatedDocs.length === 0 ? (
+                <p className="text-sm text-gray-500 text-center py-4">No recent updates found</p>
+              ) : (
+                lastUpdatedDocs.map((log, idx) => (
+                  <div key={idx} className="flex items-start gap-4 pb-4 border-b border-gray-50 last:border-0 last:pb-0">
+                    <div className={`p-2.5 rounded-xl mt-0.5 ${
+                      log.type === 'DELETED' ? 'bg-red-50 text-red-500' : 
+                      log.type === 'WARNING' ? 'bg-amber-50 text-amber-500' : 'bg-green-50 text-green-500'
+                    }`}>
+                      {log.type === 'DELETED' ? <FiTrash2 size={18} /> : 
+                       log.type === 'WARNING' ? <FiAlertCircle size={18} /> : <FiCheckCircle size={18} />}
+                    </div>
+                    <div className="flex-1">
+                      <p className="text-sm font-semibold text-gray-800">{log.message}</p>
+                      <p className="text-xs text-gray-400 mt-1">{log.time}</p>
+                    </div>
+                    <div>
+                      <span className={`text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wider ${
+                        log.type === 'DELETED' ? 'bg-red-100 text-red-600' : 
+                        log.type === 'WARNING' ? 'bg-amber-100 text-amber-600' : 'bg-green-100 text-green-600'
+                      }`}>
+                        {log.type === 'DELETED' ? 'DELETED' : log.type === 'WARNING' ? 'INACTIVE' : 'ACTIVE'}
+                      </span>
+                    </div>
                   </div>
-                  <span className="text-[10px] font-bold px-2 py-1 bg-gray-100 text-gray-600 rounded-lg">{doc.type}</span>
-                </li>
-              ))}
+                ))
+              )}
+            </div>
+          </div>
+
+          {/* NEW UPLOADS */}
+          <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+            <h3 className="text-sm font-bold text-gray-800 mb-5">New Uploads</h3>
+            <ul className="space-y-4">
+              {recentDocs.length === 0 ? (
+                <p className="text-sm text-gray-500 text-center py-4">No new documents.</p>
+              ) : (
+                recentDocs.map((doc, idx) => (
+                  <li key={idx} className="flex justify-between items-center pb-4 border-b border-gray-50 last:border-0 last:pb-0">
+                    <div className="flex flex-col">
+                      <span className="text-sm font-semibold text-gray-800 truncate w-48">{doc.title}</span>
+                      <span className="text-xs text-gray-400 mt-1">Uploaded: {doc.time}</span>
+                    </div>
+                    <span className="text-[10px] font-bold px-2.5 py-1 bg-indigo-50 text-indigo-600 rounded-lg border border-indigo-100">
+                      {doc.type}
+                    </span>
+                  </li>
+                ))
+              )}
             </ul>
           </div>
-          <div className="bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
-            <h3 className="text-sm font-bold text-gray-800 mb-4">Latest User Question</h3>
-            <ul className="space-y-3">
-              {recentQueries.map((q, idx) => (
-                <li key={idx} className="flex flex-col pb-2 border-b border-gray-50 last:border-0 last:pb-0">
-                  <span className="text-sm font-medium text-gray-700 truncate">"{q.query}"</span>
-                  <span className="text-xs text-gray-400 mt-1">by <span className="text-indigo-500 font-semibold">{q.user}</span> • {q.time}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          {/* <div className="bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
-            <h3 className="text-sm font-bold text-gray-800 mb-4 flex items-center gap-2"><FiTerminal className="text-indigo-500"/> System Logs</h3>
-            <ul className="space-y-3 font-mono text-xs">
-              {systemLogs.map((log, idx) => (
-                <li key={idx} className="flex flex-col pb-3 border-b border-gray-50 last:border-0 last:pb-0">
-                  <div className="flex justify-between items-center mb-1">
-                    <span className={`px-2 py-0.5 rounded font-bold ${ log.type === 'ERROR' ? 'bg-rose-100 text-rose-600' : log.type === 'WARNING' ? 'bg-amber-100 text-amber-600' : 'bg-blue-100 text-blue-600' }`}> {log.type} </span>
-                    <span className="text-gray-400 font-sans">{log.time}</span>
-                  </div>
-                  <span className="text-gray-600 break-words mt-1">{log.message}</span>
-                </li>
-              ))}
-            </ul>
-          </div> */}
+          
         </div>
       </section>
     </div>

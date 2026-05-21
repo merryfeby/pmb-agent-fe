@@ -14,6 +14,17 @@ const getAuthHeaders = (isFormData = false) => {
   return headers
 }
 
+export const dashboardService = {
+  getDashboardAnalytics: async () => {
+    const response = await fetch(`${BASE_URL}/admin/dashboard`, {
+      method: "GET",
+      headers: getAuthHeaders(),
+    });
+    if (!response.ok) throw new Error("Gagal mengambil data dashboard");
+    return await response.json();
+  }
+}
+
 export const authService = {
   // loginAdmin: async (username: string, password: string) => {
   //   try {
