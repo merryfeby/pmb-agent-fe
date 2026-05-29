@@ -8,7 +8,9 @@ import {
   FiUsers, 
   FiMessageSquare, 
   FiLogOut,
-  FiShield 
+  FiClock,
+  FiRefreshCw,
+  FiHelpCircle,
 } from "react-icons/fi";
 import { authService } from "@/lib/api"; 
 
@@ -28,14 +30,16 @@ export default function Sidebar() {
       items: [
         { name: "All Documents", href: "/knowledge/alldocuments", icon: FiDatabase },
         { name: "Upload Document", href: "/knowledge/upload", icon: FiUpload },
+        { name: "Recent Uploads", href: "/knowledge/recent-uploads", icon: FiClock },
+        { name: "Recent Updates", href: "/knowledge/recent-updates", icon: FiRefreshCw},
       ],
     },
     {
       title: "USERS & LOGS",
       items: [
         { name: "User Management", href: "/users/user-management", icon: FiUsers },
-        // { name: "Admin Management", href: "/users/admin-management", icon: FiShield },
         { name: "Chat History", href: "/users/chat-history", icon: FiMessageSquare },
+        { name: "Most Asked Questions", href: "/users/most-asked-questions", icon: FiHelpCircle },
       ],
     },
   ];
@@ -43,8 +47,8 @@ export default function Sidebar() {
   return (
     <div className="w-64 bg-white shadow-lg p-6 flex flex-col justify-between h-full border-r border-gray-100">
       <div>
-        <div className="mb-8 p-2">
-          <h1 className="text-xs font-bold tracking-wider text-gray-400 uppercase mb-1">
+        <div className="mb-4 p-2">
+          <h1 className="text-xs font-bold tracking-wider text-gray-400 uppercase">
             Knowledge Base
           </h1>
           <div className="text-indigo-600 font-extrabold text-2xl tracking-tight">

@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react"
 import { useParams, useRouter } from "next/navigation"
 import { documentService } from "@/lib/api"
-import { id } from "date-fns/locale/id"
 
 export default function EditDocumentPage() {
   const { doc_id } = useParams()

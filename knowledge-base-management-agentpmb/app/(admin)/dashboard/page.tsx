@@ -7,19 +7,17 @@ import {
 } from "react-icons/fi"
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
 import { dashboardService } from "@/lib/api"
+import "../../../styles/globals.css"
 
 export default function DashboardAnalyticsPage() {
   const [chartFilter, setChartFilter] = useState("Today")
   const [isLoading, setIsLoading] = useState(true)
 
-  const [statsOverview, setStatsOverview] = useState({ totalDocs: 0, activeDocs: 0, inactiveDocs: 0, totalUsers: 0, lastSync: "-" })
+  const [statsOverview, setStatsOverview] = useState({ totalDocs: 0, activeDocs: 0, inactiveDocs: 0, totalUsers: 0, registeredUsers: 0, guestUsers: 0, lastSync: "-" })
   
   const [agentPerformance, setAgentPerformance] = useState({
-    totalConversations: { today: 14, week: 53, month: 130 },
-    avgResponseTime: "5.2s",
-    successRate: "94.5%",
-    accuracy: "98.2%",
-    unanswered: { total: 17, percentage: "1.3%" },
+    totalConversations: { today: 0, week: 0, month: 0 },
+    avgResponseTime: "0s",
   })
 
   const [chartData, setChartData] = useState<any>({
@@ -34,9 +32,7 @@ export default function DashboardAnalyticsPage() {
     ]
   })
 
-  const [mostAsked, setMostAsked] = useState([
-    { text: "Berapa biaya spp jurusan Informatika?", count: 12 }, { text: "Kapan batas akhir pendaftaran tahun ini?", count: 9 }, { text: "Apakah ada beasiswa jalur prestasi?", count: 7 }, { text: "Cara daftar online bagaimana?", count: 6 }
-  ])
+  const [mostAsked, setMostAsked] = useState([])
 
   const [recentDocs, setRecentDocs] = useState<any[]>([])
   const [lastUpdatedDocs, setLastUpdatedDocs] = useState<any[]>([])
@@ -91,7 +87,7 @@ export default function DashboardAnalyticsPage() {
               <p className="text-sm font-semibold text-blue-600 mb-1">Total Documents</p>
               <h2 className="text-3xl font-extrabold text-gray-800">{statsOverview.totalDocs}</h2>
               <p className="text-xs text-gray-500 mt-1">
-                <span className="text-green-600 font-semibold">{statsOverview.activeDocs} Active</span> vs <span className="text-red-500 font-semibold">{statsOverview.inactiveDocs} Inactive</span>
+                <span className="text-green-600 font-semibold">{statsOverview.activeDocs} Active</span> | <span className="text-red-500 font-semibold">{statsOverview.inactiveDocs} Inactive</span>
               </p>
             </div>
             <div className="p-3 bg-blue-600 text-white rounded-full shadow-lg shadow-blue-200">
@@ -102,7 +98,7 @@ export default function DashboardAnalyticsPage() {
             <div>
               <p className="text-sm font-semibold text-emerald-600 mb-1">Total Users</p>
               <h2 className="text-3xl font-extrabold text-gray-800">{statsOverview.totalUsers}</h2>
-              <p className="text-xs text-gray-500 mt-1">Users registered</p>
+              <p className="text-xs text-gray-500 mt-1"> Registered: {statsOverview.registeredUsers} | Guests: {statsOverview.guestUsers}</p>
             </div>
             <div className="p-3 bg-emerald-500 text-white rounded-full shadow-lg shadow-emerald-200">
               <FiUsers className="text-2xl" />
@@ -112,7 +108,7 @@ export default function DashboardAnalyticsPage() {
             <div>
               <p className="text-sm font-semibold text-gray-600 mb-1">Last Sync / Update</p>
               <h2 className="text-xl font-bold text-gray-800 mt-2">{statsOverview.lastSync}</h2>
-              <p className="text-xs text-gray-500 mt-1">Vector DB & Documents</p>
+              <p className="text-xs text-gray-500 mt-1">Database</p>
             </div>
             <div className="p-3 bg-gray-600 text-white rounded-full shadow-lg shadow-gray-200">
               <FiRefreshCw className="text-2xl" />
@@ -143,19 +139,11 @@ export default function DashboardAnalyticsPage() {
                <div>
                  <p className="text-sm font-semibold text-green-600 mb-1">Avg Response Time</p>
                  <h2 className="text-3xl font-extrabold text-gray-800">{agentPerformance.avgResponseTime}</h2>
+                 <p className="text-xs text-gray-500 mt-3">Based on the 50 most recent chats</p>
                </div>
                <div className="p-2 bg-green-500 text-white rounded-full"><FiClock /></div>
+               
              </div>
-          </div>
-          <div className="p-5 rounded-2xl shadow-sm border border-rose-100 bg-gradient-to-br from-rose-50 to-white">
-             <div className="flex justify-between items-start">
-               <div>
-                 <p className="text-sm font-semibold text-rose-600 mb-1">Unanswered Questions</p>
-                 <h2 className="text-3xl font-extrabold text-rose-600">{agentPerformance.unanswered.total}</h2>
-               </div>
-               <div className="p-2 bg-rose-500 text-white rounded-full"><FiAlertCircle /></div>
-             </div>
-             <p className="text-xs text-gray-500 mt-3 font-medium">Unresolved: {agentPerformance.unanswered.percentage} of total</p>
           </div>
         </div>
 
@@ -190,7 +178,7 @@ export default function DashboardAnalyticsPage() {
                     cursor={{ stroke: '#4f46e5', strokeWidth: 2 }}
                     contentStyle={{ borderRadius: '8px', border: '1px solid #e5e7eb', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
                   />
-                  <Area type="monotone" dataKey="uv" stroke="#4f46e5" fillOpacity={1} fill="url(#colorUv)" strokeWidth={3} />
+                  <Area type="monotone" dataKey="total" stroke="#4f46e5" fillOpacity={1} fill="url(#colorUv)" strokeWidth={3} />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
@@ -200,7 +188,7 @@ export default function DashboardAnalyticsPage() {
             <h3 className="text-sm font-bold text-gray-800 mb-4 flex items-center gap-2">
               <FiHelpCircle className="text-indigo-500"/> Most Asked Questions
             </h3>
-            <div className="space-y-3 flex-1 overflow-y-auto max-h-[300px] pr-2">
+            <div className="space-y-3 flex-1 overflow-y-auto max-h-[300px] pr-2 hide-scrollbar">
               {mostAsked.map((item, idx) => (
                 <div key={idx} className="flex justify-between items-center p-3 bg-gray-50 rounded-xl border border-gray-100">
                   <p className="text-sm text-gray-700 font-medium line-clamp-2 pr-2">{idx + 1}. "{item.text}"</p>

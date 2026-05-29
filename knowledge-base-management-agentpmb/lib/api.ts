@@ -26,30 +26,6 @@ export const dashboardService = {
 }
 
 export const authService = {
-  // loginAdmin: async (username: string, password: string) => {
-  //   try {
-  //     const response = await fetch(`${BASE_URL}/auth/admin/login`, {
-  //       method: "POST",
-  //       headers: { "Content-Type": "application/json" },
-  //       body: JSON.stringify({ username, password }),
-  //     })
-
-  //     const data = await response.json()
-  //     if (!response.ok) {
-  //       throw new Error(data.detail || "Terjadi kesalahan saat login")
-  //     }
-
-  //     Cookies.set("admin_token", data.access_token, { expires: 7, secure: true })
-  //     Cookies.set("admin_name", data.name)
-  //     Cookies.set("admin_role", data.role === 1 ? "Admin" : "User")
-
-  //     return data
-  //   } catch (error: any) {
-  //     throw new Error(error.message || "Gagal terhubung ke server")
-  //   }
-  // },
-
-
   loginAdmin: async (username: string, password: string) => {
     try {
       const formData = new URLSearchParams()
@@ -160,4 +136,48 @@ export const documentService = {
     return await response.json()
   }
 
+}
+
+export const logService = {
+  getMostAskedQuestions: async () => {
+    try {
+      const response = await fetch(`${BASE_URL}/admin/logs/most-asked-questions`, {
+        method: "GET",
+        headers: getAuthHeaders(),
+      });
+
+      if (!response.ok) throw new Error("Failed to fetch most asked questions logs");
+      return await response.json();
+    } catch (error: any) {
+      throw new Error(error.message || "An error occurred while fetching question logs");
+    }
+  },
+
+  getRecentUpdates: async () => {
+    try {
+      const response = await fetch(`${BASE_URL}/admin/logs/recent-updates`, {
+        method: "GET",
+        headers: getAuthHeaders(),
+      });
+
+      if (!response.ok) throw new Error("Failed to fetch recent updates logs");
+      return await response.json();
+    } catch (error: any) {
+      throw new Error(error.message || "An error occurred while fetching update logs");
+    }
+  },
+
+  getRecentUploads: async () => {
+    try {
+      const response = await fetch(`${BASE_URL}/admin/logs/recent-uploads`, {
+        method: "GET",
+        headers: getAuthHeaders(),
+      });
+
+      if (!response.ok) throw new Error("Failed to fetch recent uploads logs");
+      return await response.json();
+    } catch (error: any) {
+      throw new Error(error.message || "An error occurred while fetching upload logs");
+    }
+  }
 }
