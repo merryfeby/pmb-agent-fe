@@ -181,3 +181,62 @@ export const logService = {
     }
   }
 }
+
+export const userService = {
+  getAllUsers: async () => {
+    try {
+      const response = await fetch(`${BASE_URL}/admin/users`, {
+        method: "GET",
+        headers: getAuthHeaders(),
+      });
+      if (!response.ok) throw new Error("Gagal mengambil data user");
+      return await response.json();
+    } catch (error: any) {
+      throw new Error(error.message);
+    }
+  },
+
+  toggleUserStatus: async (userId: number) => {
+    try {
+      const response = await fetch(`${BASE_URL}/admin/users/${userId}/status`, {
+        method: "PATCH",
+        headers: getAuthHeaders(),
+      });
+      if (!response.ok) throw new Error("Gagal mengubah status user");
+      return await response.json();
+    } catch (error: any) {
+      throw new Error(error.message);
+    }
+  }
+}
+
+export const chatService = {
+  getChatHistory: async () => {
+    try {
+      const response = await fetch(`${BASE_URL}/admin/chats/history`, {
+        method: "GET",
+        headers: getAuthHeaders(),
+      });
+      if (!response.ok) throw new Error("Gagal mengambil data riwayat chat");
+      return await response.json();
+    } catch (error: any) {
+      throw new Error(error.message);
+    }
+  },
+  getUserSessions: async (userId: string | null, guestId: string | null) => {
+    try {
+      const params = new URLSearchParams();
+      if (userId) params.append("user_id", userId);
+      if (guestId) params.append("guest_id", guestId);
+
+      const response = await fetch(`${BASE_URL}/admin/chats/sessions?${params.toString()}`, {
+        method: "GET",
+        headers: getAuthHeaders(),
+      });
+      if (!response.ok) throw new Error("Gagal mengambil data session user");
+      return await response.json();
+    } catch (error: any) {
+      throw new Error(error.message);
+    }
+  }
+}

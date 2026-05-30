@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation"; 
+import { usePathname } from "next/navigation"; 
 import { 
   FiPieChart, 
   FiDatabase, 
@@ -16,7 +16,6 @@ import { authService } from "@/lib/api";
 
 export default function Sidebar() {
   const path = usePathname();
-  const router = useRouter(); 
 
   const menuGroups = [
     {

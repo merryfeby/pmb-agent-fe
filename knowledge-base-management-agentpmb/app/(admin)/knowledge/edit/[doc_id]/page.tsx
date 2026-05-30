@@ -92,7 +92,6 @@ export default function EditDocumentPage() {
               required
             />
           </div>
-
           <div>
             <label className="block text-sm font-semibold text-gray-700 mb-2">File Type</label>
             <select 
@@ -107,7 +106,6 @@ export default function EditDocumentPage() {
               <option value="IMAGE">Image</option>
             </select>
           </div>
-
           <div>
             <label className="block text-sm font-semibold text-gray-700 mb-2">Status</label>
             <select 
@@ -120,7 +118,6 @@ export default function EditDocumentPage() {
               <option value={0}>Inactive</option>
             </select>
           </div>
-
           <div className="flex justify-end gap-3 pt-4 border-t border-gray-100">
             <button 
               type="button"

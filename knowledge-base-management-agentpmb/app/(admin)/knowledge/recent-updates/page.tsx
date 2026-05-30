@@ -35,7 +35,6 @@ export default function RecentUpdatesPage() {
     fetchLogsData()
   }, [])
 
-
   const indexOfLastDoc = currentPage * entriesPerPage
   const indexOfFirstDoc = indexOfLastDoc - entriesPerPage
   const currentDocs = lastUpdatedDocs.slice(indexOfFirstDoc, indexOfLastDoc)
@@ -44,7 +43,6 @@ export default function RecentUpdatesPage() {
   const handleNextPage = () => {
     if (currentPage < totalPages) setCurrentPage(prev => prev + 1)
   }
-
   const handlePrevPage = () => {
     if (currentPage > 1) setCurrentPage(prev => prev - 1)
   }
@@ -94,7 +92,6 @@ export default function RecentUpdatesPage() {
             )}
           </div>
         </div>
-
         {!isLoading && lastUpdatedDocs.length > 0 && (
           <div className="p-4 px-6 border-t border-gray-100 bg-gray-50 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
             <div className="flex items-center gap-2 text-gray-600">
@@ -115,12 +112,10 @@ export default function RecentUpdatesPage() {
               </select>
               <span>entries</span>
             </div>
-
             <div className="flex items-center gap-4 text-gray-600">
               <span>
                 Showing <span className="font-medium text-gray-900">{indexOfFirstDoc + 1}</span> to <span className="font-medium text-gray-900">{Math.min(indexOfLastDoc, lastUpdatedDocs.length)}</span> of <span className="font-medium text-gray-900">{lastUpdatedDocs.length}</span> entries
               </span>
-              
               <div className="flex items-center gap-1">
                 <button
                   onClick={handlePrevPage}

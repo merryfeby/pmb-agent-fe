@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { FiChevronLeft, FiChevronRight, FiTrendingUp } from "react-icons/fi"
+import { FiChevronLeft, FiChevronRight } from "react-icons/fi"
 import { logService } from "@/lib/api"
 
 interface QuestionItem {
@@ -87,7 +87,7 @@ export default function MostAskedQuestionsPage() {
                     <td className="p-4 font-medium text-gray-900 break-words whitespace-normal">"{item.question}"</td>
                     <td className="p-4">
                       <span className="px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full text-xs font-semibold border border-indigo-100 flex items-center gap-1 w-fit">
-                        <FiTrendingUp size={12} /> {item.count}x
+                        {item.count}x
                       </span>
                     </td>
                     <td className="p-4 text-gray-600 truncate">{item.last_asked}</td>

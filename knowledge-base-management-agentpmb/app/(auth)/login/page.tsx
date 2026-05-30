@@ -38,13 +38,11 @@ export default function LoginPage() {
         <h2 className="text-xs font-medium text-gray-600 mb-6 text-center">
           Knowledge Base Management for <span className="text-indigo-700 font-semibold">Agent PMB</span>
         </h2>
-        
         {error && (
           <div className="mb-4 text-sm text-red-600 bg-red-100 p-3 rounded-lg text-center">
             {error}
           </div>
         )}
-
         <input 
           onChange={(e) => setUsername(e.target.value)} 
           className="w-full px-6 py-3 rounded-lg font-medium bg-gray-100 border border-gray-200 placeholder-gray-500 text-sm focus:outline-none focus:border-gray-400 focus:bg-white" 

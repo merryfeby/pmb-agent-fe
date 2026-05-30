@@ -103,8 +103,6 @@ export default function RecentUploadsPage() {
             </tbody>
           </table>
         </div>
-
-        {/* Pagination Footer */}
         {!isLoading && uploads.length > 0 && (
           <div className="p-4 border-t border-gray-100 bg-gray-50 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
             <div className="flex items-center gap-2 text-gray-600">
@@ -123,12 +121,10 @@ export default function RecentUploadsPage() {
               </select>
               <span>entries</span>
             </div>
-
             <div className="flex items-center gap-4 text-gray-600">
               <span>
                 Showing <span className="font-medium text-gray-900">{indexOfFirstItem + 1}</span> to <span className="font-medium text-gray-900">{Math.min(indexOfLastItem, uploads.length)}</span> of <span className="font-medium text-gray-900">{uploads.length}</span> entries
               </span>
-              
               <div className="flex items-center gap-1">
                 <button
                   onClick={handlePrevPage}

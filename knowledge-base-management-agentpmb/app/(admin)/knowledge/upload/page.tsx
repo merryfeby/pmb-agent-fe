@@ -17,7 +17,7 @@ export default function UploadPage() {
   const [successMessage, setSuccessMessage] = useState("")
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault() // prevent default form submission behavior
+    e.preventDefault() 
     setErrorMsg("")
 
     if (!title.trim()) return setErrorMsg("Title cannot be empty")
@@ -50,13 +50,11 @@ export default function UploadPage() {
 
       <div className="bg-white p-6 rounded-2xl shadow-sm w-full max-w-md">
         <form className="space-y-6" onSubmit={handleSubmit}>
-          
           {errorMsg && (
             <div className="p-3 text-sm text-red-600 bg-red-50 rounded-xl border border-red-100">
               {errorMsg}
             </div>
           )}
-
           <div>
             <label className="block text-sm font-semibold text-gray-700 mb-2">Document Title</label>
             <input type="text"
@@ -68,7 +66,6 @@ export default function UploadPage() {
               required
             />
           </div>
-          
           <div>
             <label className="block text-sm font-semibold text-gray-700 mb-2">Document Type</label>
             <select className="w-full px-4 py-2 border border-gray-300 rounded-xl text-sm bg-white cursor-pointer focus:outline-none focus:ring-1 focus:ring-indigo-500 transition-all required"
@@ -81,7 +78,6 @@ export default function UploadPage() {
               <option value="DOCX">DOCX</option>
             </select>
           </div>
-
           <div>
             <label className="block text-sm font-semibold text-gray-700 mb-2">Upload File</label>
             <div className="relative border-2 border-dashed border-gray-300 rounded-xl p-10 flex flex-col items-center justify-center text-center hover:bg-indigo-50 hover:border-indigo-400 transition-all cursor-pointer group">
@@ -111,7 +107,6 @@ export default function UploadPage() {
               )}
             </div>
           </div>
-
           <div className="flex justify-end gap-3 pt-4 border-t border-gray-100">
             <button className="px-5 py-2 rounded-xl text-sm font-semibold text-gray-600 hover:bg-red-500 hover:text-white transition-all cursor-pointer border border-gray-300 disabled:opacity-50 disabled:cursor-not-allowed"
               type="button"
@@ -125,7 +120,6 @@ export default function UploadPage() {
           </div>
         </form>
       </div>
-
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm transition-opacity">
           <div className="bg-white rounded-3xl p-8 max-w-sm w-full mx-4 shadow-2xl text-center flex flex-col items-center animate-in fade-in zoom-in duration-200">

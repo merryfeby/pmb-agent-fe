@@ -20,20 +20,17 @@ export default function DocumentsPage() {
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState("")
 
-  // Filter States
   const [searchQuery, setSearchQuery] = useState("")
   const [typeFilter, setTypeFilter] = useState("All")
   const [statusFilter, setStatusFilter] = useState("All")
   const [processingFilter, setProcessingFilter] = useState("All")
 
-  // Pagination States
   const [currentPage, setCurrentPage] = useState(1)
   const [entriesPerPage, setEntriesPerPage] = useState(10)
 
   useEffect(() => {
     const delayDebounceFn = setTimeout(() => {
       fetchDocuments()
-      // Reset ke halaman pertama setiap kali filter berubah
       setCurrentPage(1)
     }, 500)
 
@@ -99,8 +96,6 @@ export default function DocumentsPage() {
           <p className="text-sm text-gray-600">Manage your knowledge base documents</p>
         </div>
       </div>
-
-      {/* Filter Section */}
       <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 flex flex-col md:flex-row gap-4 items-center">
         <div className="relative flex-1 w-full">
           <input
@@ -111,7 +106,6 @@ export default function DocumentsPage() {
             className="w-full pl-4 pr-12 py-3 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition"
           />
         </div>
-        
         <div className="flex flex-wrap md:flex-nowrap gap-3 w-full md:w-auto">
           <select 
             value={typeFilter} 
@@ -123,7 +117,6 @@ export default function DocumentsPage() {
             <option value="TXT">TXT</option>
             <option value="IMG">Image</option>
           </select>
-          
           <select 
             value={statusFilter} 
             onChange={(e) => setStatusFilter(e.target.value)}
@@ -132,7 +125,6 @@ export default function DocumentsPage() {
             <option value="1">Active</option>
             <option value="0">Inactive</option>
           </select>
-
           <select 
             value={processingFilter} 
             onChange={(e) => setProcessingFilter(e.target.value)}
@@ -144,14 +136,11 @@ export default function DocumentsPage() {
           </select>
         </div>
       </div>
-
       {error && (
         <div className="p-4 bg-red-50 text-red-600 border border-red-200 rounded-xl text-sm">
           {error}
         </div>
       )}
-
-      {/* Table Section */}
       <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
@@ -236,10 +225,9 @@ export default function DocumentsPage() {
                 value={entriesPerPage}
                 onChange={(e) => {
                   setEntriesPerPage(Number(e.target.value))
-                  setCurrentPage(1) // Kembali ke halaman 1 saat jumlah entri diubah
+                  setCurrentPage(1) 
                 }}
-                className="px-2 py-1 border border-gray-300 rounded-lg bg-white focus:outline-none focus:border-indigo-500 cursor-pointer"
-              >
+                className="px-2 py-1 border border-gray-300 rounded-lg bg-white focus:outline-none focus:border-indigo-500 cursor-pointer">
                 <option value={10}>10</option>
                 <option value={20}>20</option>
                 <option value={30}>30</option>
@@ -248,12 +236,10 @@ export default function DocumentsPage() {
               </select>
               <span>entries</span>
             </div>
-
             <div className="flex items-center gap-4 text-gray-600">
               <span>
                 Showing <span className="font-medium text-gray-900">{indexOfFirstDoc + 1}</span> to <span className="font-medium text-gray-900">{Math.min(indexOfLastDoc, docs.length)}</span> of <span className="font-medium text-gray-900">{docs.length}</span> entries
               </span>
-              
               <div className="flex items-center gap-1">
                 <button
                   onClick={handlePrevPage}

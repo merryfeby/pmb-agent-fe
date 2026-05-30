@@ -12,28 +12,19 @@ import "../../../styles/globals.css"
 export default function DashboardAnalyticsPage() {
   const [chartFilter, setChartFilter] = useState("Today")
   const [isLoading, setIsLoading] = useState(true)
-
   const [statsOverview, setStatsOverview] = useState({ totalDocs: 0, activeDocs: 0, inactiveDocs: 0, totalUsers: 0, registeredUsers: 0, guestUsers: 0, lastSync: "-" })
-  
   const [agentPerformance, setAgentPerformance] = useState({
     totalConversations: { today: 0, week: 0, month: 0 },
     avgResponseTime: "0s",
   })
 
   const [chartData, setChartData] = useState<any>({
-    Today: [
-      { name: '08:00', uv: 10 }, { name: '10:00', uv: 25 }, { name: '12:00', uv: 35 }, { name: '14:00', uv: 45 }, { name: '16:00', uv: 20 }, { name: '18:00', uv: 5 }, { name: '20:00', uv: 5 }
-    ],
-    "This Week": [
-      { name: 'Mon', uv: 110 }, { name: 'Tue', uv: 130 }, { name: 'Wed', uv: 160 }, { name: 'Thu', uv: 190 }, { name: 'Fri', uv: 140 }, { name: 'Sat', uv: 90 }, { name: 'Sun', uv: 70 }
-    ],
-    "This Month": [
-      { name: 'W1', uv: 600 }, { name: 'W2', uv: 700 }, { name: 'W3', uv: 800 }, { name: 'W4', uv: 650 }, { name: 'W5', uv: 490 }
-    ]
+    Today: [],
+    "This Week": [],
+    "This Month": []
   })
 
   const [mostAsked, setMostAsked] = useState([])
-
   const [recentDocs, setRecentDocs] = useState<any[]>([])
   const [lastUpdatedDocs, setLastUpdatedDocs] = useState<any[]>([])
 
@@ -108,7 +99,7 @@ export default function DashboardAnalyticsPage() {
             <div>
               <p className="text-sm font-semibold text-gray-600 mb-1">Last Sync / Update</p>
               <h2 className="text-xl font-bold text-gray-800 mt-2">{statsOverview.lastSync}</h2>
-              <p className="text-xs text-gray-500 mt-1">Database</p>
+              <p className="text-xs text-gray-500 mt-1">Dcouments Database</p>
             </div>
             <div className="p-3 bg-gray-600 text-white rounded-full shadow-lg shadow-gray-200">
               <FiRefreshCw className="text-2xl" />
@@ -116,7 +107,6 @@ export default function DashboardAnalyticsPage() {
           </div>
         </div>
       </section>
-
       <section>
         <h2 className="text-lg font-bold text-gray-700 border-b border-gray-200 pb-2 mb-4 flex items-center gap-2">
           <FiTrendingUp className="text-indigo-500" /> Agent Performance
@@ -146,7 +136,6 @@ export default function DashboardAnalyticsPage() {
              </div>
           </div>
         </div>
-
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col">
             <div className="flex justify-between items-center mb-4">
@@ -154,14 +143,12 @@ export default function DashboardAnalyticsPage() {
               <select 
                 value={chartFilter}
                 onChange={(e) => setChartFilter(e.target.value)}
-                className="text-sm border border-gray-200 text-gray-600 rounded-lg p-1.5 focus:outline-none focus:border-indigo-500 cursor-pointer"
-              >
+                className="text-sm border border-gray-200 text-gray-600 rounded-lg p-1.5 focus:outline-none focus:border-indigo-500 cursor-pointer">
                 <option value="Today">Today</option>
                 <option value="This Week">This Week</option>
                 <option value="This Month">This Month</option>
               </select>
             </div>
-            
             <div className="flex-1 w-full min-h-[250px] pt-4">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={currentChartData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
@@ -183,7 +170,6 @@ export default function DashboardAnalyticsPage() {
               </ResponsiveContainer>
             </div>
           </div>
-
           <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col">
             <h3 className="text-sm font-bold text-gray-800 mb-4 flex items-center gap-2">
               <FiHelpCircle className="text-indigo-500"/> Most Asked Questions
