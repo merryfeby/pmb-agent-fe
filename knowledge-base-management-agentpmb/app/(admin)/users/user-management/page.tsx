@@ -1,82 +1,82 @@
-"use client";
+"use client"
 
-import { useState, useEffect, useMemo } from "react";
-import { FiLock, FiUnlock, FiChevronLeft, FiChevronRight } from "react-icons/fi";
-import { userService } from "@/lib/api"; // Pastikan path import ini sesuai
+import { useState, useEffect, useMemo } from "react"
+import { FiLock, FiUnlock, FiChevronLeft, FiChevronRight } from "react-icons/fi"
+import { userService } from "@/lib/api"
 
 interface UserItem {
-  id: number;
-  name: string;
-  email: string;
-  type: string;
-  status: string;
+  id: number
+  name: string
+  email: string
+  type: string
+  status: string
 }
 
 export default function UserManagement() {
-  const [users, setUsers] = useState<UserItem[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [users, setUsers] = useState<UserItem[]>([])
+  const [isLoading, setIsLoading] = useState(true)
   
-  const [searchQuery, setSearchQuery] = useState("");
-  const [statusFilter, setStatusFilter] = useState("All");
-  const [currentPage, setCurrentPage] = useState(1);
-  const [entriesPerPage, setEntriesPerPage] = useState(10);
+  const [searchQuery, setSearchQuery] = useState("")
+  const [statusFilter, setStatusFilter] = useState("All")
+  const [currentPage, setCurrentPage] = useState(1)
+  const [entriesPerPage, setEntriesPerPage] = useState(10)
 
   useEffect(() => {
     const fetchUsers = async () => {
       try {
-        setIsLoading(true);
-        const data = await userService.getAllUsers();
-        setUsers(data);
+        setIsLoading(true)
+        const data = await userService.getAllUsers()
+        setUsers(data)
       } catch (error: any) {
-        console.error("Error fetching users:", error.message);
+        console.error("Error fetching users:", error.message)
       } finally {
-        setIsLoading(false);
+        setIsLoading(false)
       }
-    };
+    }
 
-    fetchUsers();
-  }, []);
+    fetchUsers()
+  }, [])
 
   const handleToggleSuspend = async (id: number) => {
-    const isConfirmed = window.confirm("Yakin ingin mengubah status user ini?");
-    if (!isConfirmed) return;
+    const isConfirmed = window.confirm("Yakin ingin mengubah status user ini?")
+    if (!isConfirmed) return
 
-    const originalUsers = [...users];
+    const originalUsers = [...users]
     setUsers(users.map(user => 
       user.id === id 
         ? { ...user, status: user.status === "Active" ? "Suspended" : "Active" } 
         : user
-    ));
+    ))
 
     try {
-      await userService.toggleUserStatus(id);
+      await userService.toggleUserStatus(id)
     } catch (error: any) {
-      alert("Gagal mengubah status user.");
-      setUsers(originalUsers);
+      alert("Gagal mengubah status user.")
+      setUsers(originalUsers)
     }
-  };
+  }
 
   const filteredUsers = useMemo(() => {
     return users.filter(user => {
       const matchesSearch = user.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
-          user.email.toLowerCase().includes(searchQuery.toLowerCase());
-      const matchesStatus = statusFilter === "All" || user.status === statusFilter;
-      return matchesSearch && matchesStatus;
-    });
-  }, [users, searchQuery, statusFilter]);
+          user.email.toLowerCase().includes(searchQuery.toLowerCase())
+      const matchesStatus = statusFilter === "All" || user.status === statusFilter
+      return matchesSearch && matchesStatus
+    })
+  }, [users, searchQuery, statusFilter])
 
-  const indexOfLastUser = currentPage * entriesPerPage;
-  const indexOfFirstUser = indexOfLastUser - entriesPerPage;
-  const currentUsers = filteredUsers.slice(indexOfFirstUser, indexOfLastUser);
-  const totalPages = Math.ceil(filteredUsers.length / entriesPerPage);
+  const indexOfLastUser = currentPage * entriesPerPage
+  const indexOfFirstUser = indexOfLastUser - entriesPerPage
+  const currentUsers = filteredUsers.slice(indexOfFirstUser, indexOfLastUser)
+  const totalPages = Math.ceil(filteredUsers.length / entriesPerPage)
 
   const handleNextPage = () => {
-    if (currentPage < totalPages) setCurrentPage(prev => prev + 1);
-  };
+    if (currentPage < totalPages) setCurrentPage(prev => prev + 1)
+  }
 
   const handlePrevPage = () => {
-    if (currentPage > 1) setCurrentPage(prev => prev - 1);
-  };
+    if (currentPage > 1) setCurrentPage(prev => prev - 1)
+  }
 
   return (
     <div className="space-y-6">
@@ -93,8 +93,8 @@ export default function UserManagement() {
             type="text"
             value={searchQuery}
             onChange={(e) => {
-              setSearchQuery(e.target.value);
-              setCurrentPage(1);
+              setSearchQuery(e.target.value)
+              setCurrentPage(1)
             }}
             placeholder="Search by name or email..."
             className="w-full pl-4 pr-12 py-3 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition"
@@ -105,8 +105,8 @@ export default function UserManagement() {
           <select 
             value={statusFilter}
             onChange={(e) => {
-              setStatusFilter(e.target.value);
-              setCurrentPage(1);
+              setStatusFilter(e.target.value)
+              setCurrentPage(1)
             }}
             className="px-4 py-3 border border-gray-300 rounded-xl text-sm bg-white focus:outline-none focus:border-indigo-500 cursor-pointer w-full md:w-auto"
           >
@@ -192,8 +192,8 @@ export default function UserManagement() {
               <select
                 value={entriesPerPage}
                 onChange={(e) => {
-                  setEntriesPerPage(Number(e.target.value));
-                  setCurrentPage(1);
+                  setEntriesPerPage(Number(e.target.value))
+                  setCurrentPage(1)
                 }}
                 className="px-2 py-1 border border-gray-300 rounded-lg bg-white focus:outline-none focus:border-indigo-500 cursor-pointer"
               >
@@ -235,5 +235,5 @@ export default function UserManagement() {
         )}
       </div>
     </div>
-  );
+  )
 }
