@@ -16,7 +16,7 @@ const getAuthHeaders = (isFormData = false) => {
 
 export const dashboardService = {
   getDashboardAnalytics: async () => {
-    const response = await fetch(`${BASE_URL}/admin/dashboard`, {
+    const response = await fetch(`${BASE_URL}/admin/dashboard/`, {
       method: "GET",
       headers: getAuthHeaders(),
     });
@@ -65,42 +65,41 @@ export const authService = {
 }
 
 export const documentService = {
-  getAllDocuments: async (search = "", type = "", status = "", processing_status = "") => {
-    try {
-      const params = new URLSearchParams()
-      if (search) params.append("search", search)
-      if (type && type !== "All") params.append("type", type)
-      if (status && status !== "All") params.append("status", status)
-      if (processing_status && processing_status !== "All") params.append("processing_status", processing_status)
+  getAllDocuments: async (
+  search = "",
+  type = "",
+  status = "",
+  processing_status = "" ) => {
+  try {
+    const params = new URLSearchParams()
 
-
-      const response = await fetch(`${BASE_URL}/admin/documents?${params.toString()}`, {
-        method: "GET",
-        headers: getAuthHeaders(),
-      })
-
-      if (!response.ok) throw new Error("Failed to fetch documents")
-      return await response.json()
-    } catch (error: any) {
-      throw new Error(error.message)
+    if (search) params.append("search", search)
+    if (type && type !== "All") params.append("type", type)
+    if (status && status !== "All") params.append("status", status)
+    if (processing_status && processing_status !== "All") {
+      params.append("processing_status", processing_status)
     }
-  },
 
-  uploadDocument: async (formData: FormData) => {
-    try {
-      const response = await fetch(`${BASE_URL}/admin/documents/upload`, {
-        method: "POST",
-        headers: getAuthHeaders(true),
-        body: formData,
-      })
+    const queryString = params.toString()
 
-      const data = await response.json()
-      if (!response.ok) throw new Error(data.detail || "Failed to upload document")
-      return data
-    } catch (error: any) {
-      throw new Error(error.message)
-    }
-  },
+    const url = queryString
+      ? `${BASE_URL}/admin/documents/getAll?${queryString}`
+      : `${BASE_URL}/admin/documents/getAll`
+
+    const response = await fetch(url, {
+      method: "GET",
+      headers: getAuthHeaders(),
+    })
+
+    if (!response.ok)
+      throw new Error("Failed to fetch documents")
+
+    return await response.json()
+
+  } catch (error: any) {
+    throw new Error(error.message)
+  }
+},
 
   deleteDocument: async (docId: number) => {
     try {
@@ -185,11 +184,11 @@ export const logService = {
 export const userService = {
   getAllUsers: async () => {
     try {
-      const response = await fetch(`${BASE_URL}/admin/users`, {
+      const response = await fetch(`${BASE_URL}/admin/users/`, {
         method: "GET",
         headers: getAuthHeaders(),
       });
-      if (!response.ok) throw new Error("Gagal mengambil data user");
+      if (!response.ok) throw new Error("Failed to fetch users");
       return await response.json();
     } catch (error: any) {
       throw new Error(error.message);
