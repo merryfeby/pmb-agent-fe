@@ -66,40 +66,57 @@ export const authService = {
 
 export const documentService = {
   getAllDocuments: async (
-  search = "",
-  type = "",
-  status = "",
-  processing_status = "" ) => {
-  try {
-    const params = new URLSearchParams()
+    search = "",
+    type = "",
+    status = "",
+    processing_status = "" ) => {
+    try {
+      const params = new URLSearchParams()
 
-    if (search) params.append("search", search)
-    if (type && type !== "All") params.append("type", type)
-    if (status && status !== "All") params.append("status", status)
-    if (processing_status && processing_status !== "All") {
-      params.append("processing_status", processing_status)
+      if (search) params.append("search", search)
+      if (type && type !== "All") params.append("type", type)
+      if (status && status !== "All") params.append("status", status)
+      if (processing_status && processing_status !== "All") {
+        params.append("processing_status", processing_status)
+      }
+
+      const queryString = params.toString()
+
+      const url = queryString
+        ? `${BASE_URL}/admin/documents/getAll?${queryString}`
+        : `${BASE_URL}/admin/documents/getAll`
+
+      const response = await fetch(url, {
+        method: "GET",
+        headers: getAuthHeaders(),
+      })
+
+      if (!response.ok)
+        throw new Error("Failed to fetch documents")
+
+      return await response.json()
+
+    } catch (error: any) {
+      throw new Error(error.message)
     }
+  },
 
-    const queryString = params.toString()
+uploadDocument: async (formData: FormData) => {
+    try {
+      const response = await fetch(`${BASE_URL}/admin/documents/upload`, {
+        method: "POST",
+        headers: getAuthHeaders(true),
+        body: formData,
+      })
 
-    const url = queryString
-      ? `${BASE_URL}/admin/documents/getAll?${queryString}`
-      : `${BASE_URL}/admin/documents/getAll`
+      const data = await response.json()
+      if (!response.ok) throw new Error(data.detail || "Failed to upload document")
+      return data
+    } catch (error: any) {
+      throw new Error(error.message)
+    }
+  },
 
-    const response = await fetch(url, {
-      method: "GET",
-      headers: getAuthHeaders(),
-    })
-
-    if (!response.ok)
-      throw new Error("Failed to fetch documents")
-
-    return await response.json()
-
-  } catch (error: any) {
-    throw new Error(error.message)
-  }
-},
 
   deleteDocument: async (docId: number) => {
     try {

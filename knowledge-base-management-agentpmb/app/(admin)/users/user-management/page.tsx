@@ -7,6 +7,7 @@ import { userService } from "@/lib/api"
 interface UserItem {
   id: number
   name: string
+  username: string
   email: string
   type: string
   status: string

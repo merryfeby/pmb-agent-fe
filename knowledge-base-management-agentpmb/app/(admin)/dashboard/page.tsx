@@ -24,7 +24,9 @@ export default function DashboardAnalyticsPage() {
     "This Month": []
   })
 
-  const [mostAsked, setMostAsked] = useState([])
+
+
+  const [mostAsked, setMostAsked] = useState<any[]>([])
   const [recentDocs, setRecentDocs] = useState<any[]>([])
   const [lastUpdatedDocs, setLastUpdatedDocs] = useState<any[]>([])
 
