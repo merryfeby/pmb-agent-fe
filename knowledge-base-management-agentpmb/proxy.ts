@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server"
 import type { NextRequest } from "next/server"
 
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   const path = req.nextUrl.pathname
   const token = req.cookies.get("admin_token")?.value
   const protectedRoutes = ["/dashboard", "/knowledge", "/users"]
