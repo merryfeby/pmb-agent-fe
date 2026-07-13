@@ -25,6 +25,24 @@ export const dashboardService = {
   }
 }
 
+export const costAnalyticsService = {
+  getMonthlyTokenReport: async (year: number, month: number) => {
+    try {
+      const response = await fetch(
+        `${BASE_URL}/admin/cost-analytics/token-usage/monthly?year=${year}&month=${month}`,
+        {
+          method: "GET",
+          headers: getAuthHeaders(),
+        }
+      )
+      if (!response.ok) throw new Error("Gagal mengambil laporan penggunaan token")
+      return await response.json()
+    } catch (error: any) {
+      throw new Error(error.message || "An error occurred while fetching token usage report")
+    }
+  },
+}
+
 export const authService = {
   loginAdmin: async (username: string, password: string) => {
     try {

@@ -23,7 +23,7 @@ export default function LoginPage() {
 
     try {
       await authService.loginAdmin(username, password)
-      router.push("/dashboard") 
+      router.push("/overview/dashboard") 
     } catch (err: any) {
       setError(err.message)
     } finally {

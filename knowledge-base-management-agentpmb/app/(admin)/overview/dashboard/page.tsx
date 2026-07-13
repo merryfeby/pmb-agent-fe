@@ -7,7 +7,7 @@ import {
 } from "react-icons/fi"
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
 import { dashboardService } from "@/lib/api"
-import "../../../styles/globals.css"
+import "../../../../styles/globals.css"
 
 export default function DashboardAnalyticsPage() {
   const [chartFilter, setChartFilter] = useState("Today")

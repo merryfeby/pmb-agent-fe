@@ -11,8 +11,10 @@ import {
   FiClock,
   FiRefreshCw,
   FiHelpCircle,
+  FiDollarSign
 } from "react-icons/fi";
 import { authService } from "@/lib/api"; 
+import "../../styles/globals.css"
 
 export default function Sidebar() {
   const path = usePathname();
@@ -21,7 +23,8 @@ export default function Sidebar() {
     {
       title: "OVERVIEW",
       items: [
-        { name: "Dashboard", href: "/dashboard", icon: FiPieChart },
+        { name: "Dashboard", href: "/overview/dashboard", icon: FiPieChart },
+        { name: "Cost Report", href: "/overview/cost-report", icon: FiDollarSign },
       ],
     },
     {
@@ -44,8 +47,8 @@ export default function Sidebar() {
   ];
 
   return (
-    <div className="w-64 bg-white shadow-lg p-6 flex flex-col justify-between h-full border-r border-gray-100">
-      <div>
+    <div className="w-64 bg-white shadow-lg p-6 flex flex-col justify-between h-screen border-r border-gray-100">
+      <div className="flex-1 overflow-y-auto pr-2 hide-scrollbar">
         <div className="mb-4 p-2">
           <h1 className="text-xs font-bold tracking-wider text-gray-400 uppercase">
             Knowledge Base
@@ -88,7 +91,7 @@ export default function Sidebar() {
         </nav>
       </div>
 
-      <div className="pt-6 border-t border-gray-100">
+      <div className="pt-6 border-t border-gray-100 bg-white">
         <button
           onClick={() => {authService.logout()}}
           className="cursor-pointer flex w-full items-center space-x-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-500 transition-all hover:bg-rose-50 hover:text-rose-600 group"
