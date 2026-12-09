@@ -2,7 +2,7 @@
 
 Frontend for the ISTTS admissions chatbot. It has two parts: the admin dashboard used by the PMB team to manage the chatbot, and the chat widget that is embedded in the ISTTS PMB website.
 
-Live app: https://agentpmb-fe.vercel.app
+Live app: https://knowledgebasepmb-app.vercel.app/
 
 The backend is in [agentpmb-be](https://github.com/merryfeby/istts-pmb-agent-api).
 
